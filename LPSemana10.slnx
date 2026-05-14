@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="ArcadeLog/ArcadeLog.csproj" />
   <Project Path="FilePower1/FilePower1.csproj" />
 </Solution>
