@@ -64,6 +64,7 @@ namespace ArcadeLog
         public int CompareTo(Score other)
         {
             // CÓDIGO AQUI
+            
             return 0; // substitua o return
         }
 

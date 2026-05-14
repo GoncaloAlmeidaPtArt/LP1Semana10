@@ -13,6 +13,38 @@ namespace ArcadeLog
             // Lê o Ficheiro e Cria os Scores
             List<Score> scores = new List<Score>();
             // CÓDIGO AQUI
+            string s;
+            int z;
+
+            List<string> nome = new List<string>();
+            List<int> numero = new List<int>();
+
+            using (StreamReader sr = new StreamReader(args[0]))
+            {
+                while ((s = sr.ReadLine()) != null)
+                {
+                    foreach(Char cha in s)
+                    {
+                        if(cha == '1' || cha == '2' || cha == '3' || cha == '4' || cha == '5' || cha == '6' || cha == '7' || cha == '8' || cha == '9')
+                        {
+                            numero.Add(Convert.ToInt32(cha));
+                        }
+                        else
+                        {
+                            nome.Add(Convert.ToString(cha));
+                        }
+                    }
+                    z = sr.Read();
+                    Score novo = new Score(s, z);
+                    scores.Add(novo);
+                }
+            }
+
+            foreach(Score scor in scores)
+            {
+                Console.WriteLine(scor.Name);
+                Console.WriteLine(scor.Points);
+            }
 
             // Ordena os Scores
             // CÓDIGO AQUI
