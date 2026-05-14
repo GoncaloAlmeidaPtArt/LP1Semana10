@@ -34,8 +34,8 @@ namespace ArcadeLog
                             nome.Add(Convert.ToString(cha));
                         }
                     }
-                    z = sr.Read();
-                    Score novo = new Score(s, z);
+
+                    Score novo = new Score("tentei", 33);
                     scores.Add(novo);
                 }
             }
