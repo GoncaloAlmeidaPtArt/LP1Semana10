@@ -67,7 +67,16 @@ namespace ArcadeLog
             Console.WriteLine("Ranking guardado em 'ranking.txt'.");
 
             // Ordena por Nome e Escreve em alpha.txt
-            // CÓDIGO AQUI
+
+            using (StreamWriter sw = new StreamWriter("ArcadeLog/ranking.txt"))
+            {
+                foreach (Score scorfinal in scores)
+                {
+                    sw.Write(scorfinal.Name);
+                    sw.Write(scorfinal.Points);
+                    sw.WriteLine();
+                }
+            }
 
             // Este programa mostra o seguinte no ecrã (exemplo: scores.txt com "Kronos 7400", "Luna 3800", "Rex 520", "Phantom 6100"):
             //
