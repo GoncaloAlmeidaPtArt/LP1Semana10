@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 
 namespace ArcadeLog
 {
@@ -17,7 +18,7 @@ namespace ArcadeLog
             int z;
 
             List<string> nome = new List<string>();
-            List<int> numero = new List<int>();
+            List<string> numero = new List<string>();
 
             using (StreamReader sr = new StreamReader(args[0]))
             {
@@ -27,7 +28,7 @@ namespace ArcadeLog
                     {
                         if(cha == '1' || cha == '2' || cha == '3' || cha == '4' || cha == '5' || cha == '6' || cha == '7' || cha == '8' || cha == '9')
                         {
-                            numero.Add(Convert.ToInt32(cha));
+                            numero.Add(Convert.ToString(cha));
                         }
                         else
                         {
@@ -35,7 +36,17 @@ namespace ArcadeLog
                         }
                     }
 
-                    Score novo = new Score("tentei", 33);
+                    String teste;
+                    teste = string.Join(", ", nome);
+                    int teste2 = 0;
+
+                    foreach(string numeroteste in numero)
+                    {
+                        teste2 = teste2 + Convert.ToInt32(numeroteste);
+                    }
+
+
+                    Score novo = new Score(teste, teste2);
                     scores.Add(novo);
                 }
             }
